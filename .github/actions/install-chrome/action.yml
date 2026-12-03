@@ -15,9 +15,11 @@ runs:
       name: Install Chrome
       if: inputs.version != 'default'
       shell: bash
+      env:
+        CHROME_VERSION: ${{ inputs.version }}
       run: |
         sudo apt-get remove google-chrome-stable
-        wget http://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${{ inputs.version }}-1_amd64.deb -O /tmp/google-chrome-stable.deb --no-verbose
+        wget "http://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${CHROME_VERSION}-1_amd64.deb" -O /tmp/google-chrome-stable.deb --no-verbose
         sudo apt-get install -y /tmp/google-chrome-stable.deb
 
     - id: install-chromedriver
