@@ -24,8 +24,10 @@ runs:
       name: Install Chromedriver
       if: inputs.version != 'default'
       shell: bash
+      env:
+        CHROME_VERSION: ${{ inputs.version }}
       run: |
-        wget https://storage.googleapis.com/chrome-for-testing-public/${{ inputs.version }}/linux64/chromedriver-linux64.zip -O /tmp/chromedriver.zip --no-verbose
+        wget "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip" -O /tmp/chromedriver.zip --no-verbose
         unzip -j /tmp/chromedriver.zip -d /tmp
         sudo mv -f /tmp/chromedriver $CHROMEWEBDRIVER/chromedriver
         sudo chmod +x $CHROMEWEBDRIVER/chromedriver
