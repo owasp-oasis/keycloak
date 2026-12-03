@@ -12,6 +12,8 @@ runs:
     - id: check-testsuite-changes
       name: Check Old Testsuite changes in PR
       shell: bash
-      run: .github/actions/testsuite-deprecation-check/deprecation-check.sh ${{ github.repository }} ${{ github.ref }}
+      run: .github/actions/testsuite-deprecation-check/deprecation-check.sh "$REPOSITORY" "$REF"
       env:
+        REPOSITORY: ${{ github.repository }}
+        REF: ${{ github.ref }}
         GITHUB_TOKEN: ${{ inputs.token }}
