@@ -15,4 +15,7 @@ runs:
     - name: Install Playwright browser
       shell: bash
       working-directory: js
-      run: pnpm --fail-if-no-match --filter ${{ inputs.workspace }} exec playwright install --with-deps ${{ inputs.browser }}
+      env:
+        WORKSPACE: ${{ inputs.workspace }}
+        BROWSER: ${{ inputs.browser }}
+      run: pnpm --fail-if-no-match --filter "$WORKSPACE" exec playwright install --with-deps "$BROWSER"
